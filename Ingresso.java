@@ -1,18 +1,22 @@
 public class Ingresso {
-    private Filme filme;
-    private String horarioSessao;
-    private int qtdInteira;
-    private int qtdMeia;
+    protected Filme filme;
+    protected String horarioSessao;
+    protected int qtdInteira;
+    protected int qtdMeia;
     
     // Constantes de preço encapsuladas
-    private static final double PRECO_INTEIRA = 24.00;
-    private static final double PRECO_MEIA = 12.00;
+    protected double PRECO_INTEIRA = 24.00;
+    protected double PRECO_MEIA = 12.00;
 
     public Ingresso(Filme filme, String horarioSessao, int qtdInteira, int qtdMeia) {
         this.filme = filme;
         this.horarioSessao = horarioSessao;
         this.qtdInteira = qtdInteira;
         this.qtdMeia = qtdMeia;
+    }
+    // Método para polimorfimos
+    public void acessoLanchonete() {
+        System.out.println("Compre um ingresso VIP para acessar a lanchonete.");
     }
 
     // Calcular o total seguindo a regra de negócio
@@ -28,6 +32,7 @@ public class Ingresso {
         System.out.println("Sessão: " + horarioSessao);
         System.out.println("Ingressos: " + qtdInteira + " Inteira(s) e " + qtdMeia + " Meia(s)");
         System.out.printf("Total a pagar: R$ %.2f\n", getValorTotal());
+        acessoLanchonete();
         System.out.println("--------------------------");
     }
 }

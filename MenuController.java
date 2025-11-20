@@ -15,19 +15,18 @@ public class MenuController {
 
     // Método auxiliar para criar a lista pré-definida
     private void inicializarFilmes() {
-        listaFilmes.add(new Filme("Duna: Parte 2", "Denis Villeneuve", "Épico sci-fi", "Ficção Científica", "2h 46m"));
-        listaFilmes.add(new Filme("O Dublê", "David Leitch", "Ação e comédia", "Ação", "2h 06m"));
-        listaFilmes.add(new Filme("Guerra Civil", "Alex Garland", "Distopia americana", "Ação/Suspense", "1h 49m"));
-        listaFilmes.add(new Filme("Godzilla e Kong", "Adam Wingard", "Monstros gigantes", "Ação", "1h 55m"));
+        listaFilmes.add(new Filme("Duna: Parte 2", "Denis Villeneuve", "Épico sci-fi", "Ficção Científica", "2h 46m", true)); // 3D
+        listaFilmes.add(new Filme("O Dublê", "David Leitch", "Ação e comédia", "Ação", "2h 06m", false));
+        listaFilmes.add(new Filme("Guerra Civil", "Alex Garland", "Distopia americana", "Ação/Suspense", "1h 49m", false));
+        listaFilmes.add(new Filme("Godzilla e Kong", "Adam Wingard", "Monstros gigantes", "Ação", "1h 55m", true)); // 3D
     }
 
-    // Passo 1: Função para selecionar filme
+    // Função para selecionar filme
     public Filme selecionarFilme() {
         int escolha = 0;
         
         System.out.println("--- FILMES EM CARTAZ ---");
         for (int i = 0; i < listaFilmes.size(); i++) {
-            // Usa o toString() da classe Filme
             System.out.println((i + 1) + ". " + listaFilmes.get(i));
         }
 
@@ -54,11 +53,26 @@ public class MenuController {
         System.out.print("Digite a sessão (ex: 18:30): ");
         String sessao = scanner.nextLine();
 
-        int inteiras = lerQuantidade("Inteira (R$ 24,00)");
-        int meias = lerQuantidade("Meia (R$ 12,00)");
+        // Pergunta o tipo de ingresso
+        System.out.println("Tipo de Ingresso: [1] Comum | [2] VIP");
+        int tipo = scanner.nextInt();
 
-        // Retorna um objeto Ingresso preenchido
-        return new Ingresso(filmeEscolhido, sessao, inteiras, meias);
+        // Validação do 3D
+        if (tipo == 1 && filmeEscolhido.is3D()) {
+            System.out.println("ERRO: Filmes 3D só podem ser assistidos com Ingresso VIP!");
+            // Recursividade: Chama o método de novo para ele tentar outra vez
+            return coletarDadosCompra(filmeEscolhido);
+        }
+
+        int inteiras = lerQuantidade("Inteira");
+        int meias = lerQuantidade("Meia");
+
+        // Retorna o objeto baseado na escolha
+        if (tipo == 2) {
+            return new IngressoVIP(filmeEscolhido, sessao, inteiras, meias);
+        } else {
+            return new Ingresso(filmeEscolhido, sessao, inteiras, meias);
+        }
     }
 
     // Método para evitar repetição de código na leitura de inteiros
